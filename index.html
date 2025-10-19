@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chúc mừng 20/10</title>
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      text-align:center;
+      min-height:100vh;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+    }
+    h1 { color:#c2185b; }
+    .card {
+      background:#fff; padding:20px; border-radius:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      max-width:500px;
+    }
+    .wish {
+      margin-top:12px; font-size:16px; line-height:1.6;
+    }
+    #qrcode { margin-top:20px; }
+    .petal {
+      position:fixed; top:-40px; font-size:24px; opacity:.85;
+      animation:fall linear forwards;
+    }
+    @keyframes fall {
+      0% { transform:translateY(-40px) rotate(0deg); }
+      100% { transform:translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌸 Chúc mừng 20/10 🌸</h1>
+    <div class="wish">
+      Chúc em 🐮💕 luôn vui vẻ, hạnh phúc, học tập và làm việc thật tốt.<br>
+      Mong mỗi ngày đều tràn ngập tiếng cười và nhiều điều may mắn 🌼
+    </div>
+    <h3>📱 Quét QR để mở thiệp</h3>
+    <div id="qrcode"></div>
+  </div>
+
+  <!-- Thư viện QRCode -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Thay link này bằng link web của bạn sau khi đưa lên mạng
+    var link = "https://ten-trang-web-cua-ban.com";
+    new QRCode(document.getElementById("qrcode"), {
+      text: link,
+      width: 180,
+      height: 180
+    });
+
+    // Hiệu ứng hoa rơi
+    function petalsWave(){
+      const emojis = ['🌸','🌷','💐','🌺','🌹'];
+      const span = document.createElement('span');
+      span.className = 'petal';
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.animationDuration = (6+Math.random()*6) + 's';
+      document.body.appendChild(span);
+      setTimeout(()=> span.remove(), 12000);
+    }
+    setInterval(petalsWave, 600);
+  </script>
+</body>
+</html>
